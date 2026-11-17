@@ -1,5 +1,6 @@
 # ============================================
 # OpenSeismoPi — Python Dependencies
+# FOSSEE Open Hardware Make-A-Thon 2026
 # ============================================
 
 # --- Raspberry Pi: I2C Sensor Stack ---

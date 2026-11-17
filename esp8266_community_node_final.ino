@@ -1,6 +1,6 @@
 /* ==============================================================================
  * Project: OpenSeismo - Decentralized Edge-AI Earthquake Detection
- * Copyright (c) 2026 OpenSeismo Project
+ * Copyright (c) 2026 OpenSeismo Project (FOSSEE Hackathon Submission)
  * 
  * This software is released under the MIT License.
  * The hardware designs are released under the CC BY-SA 4.0 License.
