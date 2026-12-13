@@ -79,6 +79,17 @@ Furthermore, all telemetry data is transmitted from the Pi to the Windows Databa
 
 ---
 
+## 📁 Repository Structure
+- `pi_secure_sender.py` — Raspberry Pi 4 edge daemon (50Hz STA/LTA seismic detection, sensor fusion, LoRa alert dispatch, 4G modem SMS, and Tailscale telemetry).
+- `gui.py` — Local Tkinter touchscreen GUI (`800x480`) for real-time node status and telemetry display.
+- `esp8266_community_node_final.ino` — Firmware for remote ESP8266 LoRa community receiver nodes with OLED seismograph display and buzzer alert.
+- `win_db_ingester.py` — Windows ingestion server that receives telemetry on TCP port `9999` and stores readings in MariaDB (`openseismopi` on port `3307`).
+- `dashboard/app.py` — Flask web dashboard and JSON API (`/api/seismic`, `/api/env`, `/api/gps`, `/api/mesh`, `/api/insights`) served on port `5000`.
+- `requirements.txt` — Python package dependencies for the Raspberry Pi edge node and Windows server/dashboard.
+- `BOM.html.pdf` — Bill of Materials for the hardware build.
+
+---
+
 ## 🚀 Installation & Quick Start
 
 ### 1. Master Node Setup (Raspberry Pi 4)
@@ -86,8 +97,8 @@ Furthermore, all telemetry data is transmitted from the Pi to the Windows Databa
 # Enable I2C and SPI interfaces
 sudo raspi-config
 
-# Install required Python libraries
-sudo pip3 install pyserial adafruit-blinka smbus2 adafruit-circuitpython-ahtx0 adafruit-circuitpython-bmp280 adafruit-circuitpython-adxl34x --break-system-packages
+# Install required Python libraries (or use requirements.txt)
+pip3 install -r requirements.txt --break-system-packages
 
 # Execute the primary daemon
 python3 pi_secure_sender.py
@@ -95,10 +106,20 @@ python3 pi_secure_sender.py
 
 ### 2. Database Server Setup (Windows)
 ```cmd
+# Install Python dependencies
+pip install -r requirements.txt
+
 # Ensure MariaDB is running on port 3307 and Tailscale VPN is active
-# Start the ingestion script
+# Configure DB_PASS in win_db_ingester.py, then start the ingestion script
 python win_db_ingester.py
 ```
+
+### 3. Web Dashboard Setup (Flask)
+```cmd
+# Configure DB_PASS and app.secret_key in dashboard/app.py, then launch the dashboard
+python dashboard/app.py
+```
+Once running, open `http://localhost:5000` in your browser (or access it via your machine's local/Tailscale IP on port `5000`).
 
 ---
 
